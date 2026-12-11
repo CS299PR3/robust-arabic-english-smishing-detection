@@ -1,4 +1,3 @@
-"""Provisional template-grouped pilot. No messages/URLs or fitted models exported."""
 import argparse, hashlib, json, platform, re
 from pathlib import Path
 import numpy as np
@@ -14,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MARKERS = re.compile(r'\[url\]|(?:https?|hxxps?)\s*:\s*//|www(?:\.|\[\.\])', re.I)
 METHODS = (*MODES, 'URL-only literal', 'URL-marker')
 
-def split_data(d):
+def split_data(d, seed=SEED):
     assert {'text','label','source_id','pattern','URL','template_group_id'}.issubset(d)
     assert not d[['text','label','source_id','pattern','URL','template_group_id']].isna().any().any()
     assert d.label.isin([0,1]).all() and d.groupby('source_id').label.nunique().eq(1).all()
@@ -23,10 +22,11 @@ def split_data(d):
     key=d.text.str.casefold().str.replace(r'\s+',' ',regex=True).str.strip()
     assert key.ne('').all() and not key.duplicated().any()
     assert not d.duplicated(['source_id','pattern']).any()
-    assert d.groupby('source_id').pattern.nunique().eq(8).all()
+    variants=d.groupby('source_id').pattern.nunique()
+    assert variants.isin([7,8]).all() and variants.nunique()==1, 'Every source needs the same 7 or 8 variants'
     groups=d[['template_group_id','label']].drop_duplicates().sort_values('template_group_id')
-    train,hold=train_test_split(groups,test_size=.5,random_state=SEED,stratify=groups.label)
-    val,test=train_test_split(hold,test_size=.6,random_state=SEED,stratify=hold.label)
+    train,hold=train_test_split(groups,test_size=.5,random_state=seed,stratify=groups.label)
+    val,test=train_test_split(hold,test_size=.6,random_state=seed,stratify=hold.label)
     ids=[set(x.template_group_id) for x in (train,val,test)]
     parts=[d[d.template_group_id.isin(x)].copy() for x in ids]
     assert len(pd.concat(parts))==len(d)

@@ -1,4 +1,3 @@
-"""Normalization modes; E3 is the narrow same-script ZWSP pilot."""
 import re
 import unicodedata
 
@@ -8,7 +7,6 @@ MODES = ('E1', 'E2', 'E2+', 'E2++', 'E3')
 
 
 def standard_normalization(text: str) -> str:
-    """Identical rules to the existing test_standard_normalization.py."""
     text = unicodedata.normalize('NFKC', text).lower()
     text = text.translate(str.maketrans({'أ':'ا', 'إ':'ا', 'آ':'ا', 'ی':'ي', 'ک':'ك'}))
     text = re.sub(r'[\u064b-\u0652ـ]', '', text)
@@ -16,16 +14,28 @@ def standard_normalization(text: str) -> str:
 
 
 def context_aware_normalization(text: str) -> str:
-    """E3: remove U+200B runs only between supported same-script letters.
-
-    Keep ZWSP at numeric and cross-script boundaries. This local heuristic
-    cannot distinguish two same-script words from a split word; it is not
-    full token protection or homoglyph normalization.
-    """
     text = standard_normalization(text)
     for letters in (r'[a-z]', r'[\u0621-\u063a\u0641-\u064a]'):
         text = re.sub(r'(?<=' + letters + r')\u200b+(?=' + letters + r')', '', text)
     return text
+
+
+def normalization_steps(text: str) -> list[dict]:
+    steps = [('Original message', 'The text exactly as received.', text)]
+    text = unicodedata.normalize('NFKC', text).lower()
+    steps.append(('Unicode form and lower case', 'NFKC turns look-alike forms into standard ones; English becomes lower case.', text))
+    text = text.translate(str.maketrans({'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ی': 'ي', 'ک': 'ك'}))
+    steps.append(('Unify Arabic letters', 'أ إ آ become ا; Persian ی and ک become ي and ك.', text))
+    text = re.sub(r'[\u064b-\u0652ـ]', '', text)
+    steps.append(('Remove diacritics and tatweel', 'Short-vowel marks and the stretching character ـ are removed.', text))
+    text = re.sub(r'\s+', ' ', text).strip()
+    steps.append(('Tidy spaces', 'Repeated spaces and line breaks become one space.', text))
+    for letters in (r'[a-z]', r'[\u0621-\u063a\u0641-\u064a]'):
+        text = re.sub(r'(?<=' + letters + r')\u200b+(?=' + letters + r')', '', text)
+    steps.append(('E3: repair hidden spaces', 'A zero-width space between two letters of the same script is removed, so a '
+                  'split word is joined again. Next to digits or between Arabic and English it is kept.', text))
+    return [dict(step=name, explanation=why, text=value, changed=value != (steps[i - 1][2] if i else value))
+            for i, (name, why, value) in enumerate(steps)]
 
 
 def normalize_sms(text: str, mode: str = 'E3') -> str:
