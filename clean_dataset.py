@@ -21,7 +21,7 @@ def screening_key(text):
     text=re.sub(r'[^\w\s]', ' ',text)
     return ' '.join(text.split())
 
-def run(path,out,flags=None):
+def run(path,out,flags=None,prefix='Arabic_SMS_8_Patterns'):
     d=pd.read_csv(path); required={'text','label','source_id','attack_type','pattern','URL','EMAIL','PHONE'}
     assert required.issubset(d.columns)
     assert not d[list(required)].isna().any().any()
@@ -30,7 +30,8 @@ def run(path,out,flags=None):
     assert not d.duplicated(['source_id','pattern']).any()
     assert d.groupby('source_id').label.nunique().eq(1).all()
     assert d.groupby('source_id').attack_type.nunique().eq(1).all()
-    assert d.groupby('source_id').size().eq(8).all()
+    sizes=d.groupby('source_id').size()
+    assert sizes.isin([7,8]).all() and sizes.nunique()==1, 'Every source needs the same 7 or 8 language variants'
     assert not d.text.str.casefold().str.replace(r'\s+',' ',regex=True).str.strip().duplicated().any()
     o=d[d.pattern.eq('ORIGINAL')].sort_values('source_id').reset_index(drop=True)
     assert len(o)==d.source_id.nunique()
@@ -57,7 +58,7 @@ def run(path,out,flags=None):
     mixed=set(o.groupby('template_group_id').label.nunique().loc[lambda x:x>1].index)
     o['review_reason']=o.apply(lambda r:'; '.join((["ambiguous_category:"+r.attack_type] if r.attack_type in AMBIGUOUS and r.label==1 else [])+(['mixed_label_template_group'] if r.template_group_id in mixed else [])) or 'routine_provenance_and_label_review',axis=1)
     o['review_priority']=o.review_reason.map(lambda x:'P0' if x!='routine_provenance_and_label_review' else 'P2')
-    # Quarantine entire source, and all members of any mixed-label template cluster.
+
     o['pilot_disposition']=o.review_priority.map({'P0':'quarantine','P2':'provisional_keep'})
     o['label_status']='unverified'
     o['reviewer_1_label']='';o['reviewer_2_label']='';o['adjudicated_label']='';o['evidence_reference']='';o['review_status']='pending'
@@ -69,9 +70,9 @@ def run(path,out,flags=None):
     assert not set(kept.source_id)&set(held.source_id)
     assert audit.label.equals(d.label)
     out.mkdir(parents=True,exist_ok=True)
-    audit.to_csv(out/'Arabic_SMS_8_Patterns_review_all.csv',index=False,encoding='utf-8-sig')
-    kept.to_csv(out/'Arabic_SMS_8_Patterns_provisional_pilot.csv',index=False,encoding='utf-8-sig')
-    held.to_csv(out/'Arabic_SMS_8_Patterns_quarantine.csv',index=False,encoding='utf-8-sig')
+    audit.to_csv(out/f'{prefix}_review_all.csv',index=False,encoding='utf-8-sig')
+    kept.to_csv(out/f'{prefix}_provisional_pilot.csv',index=False,encoding='utf-8-sig')
+    held.to_csv(out/f'{prefix}_quarantine.csv',index=False,encoding='utf-8-sig')
     o[['source_id','label','attack_type','URL','template_group_id','review_reason','review_priority','pilot_disposition','label_status','reviewer_1_label','reviewer_2_label','adjudicated_label','evidence_reference','review_status']].rename(columns={'label':'original_label'}).to_csv(out/'source_label_review.csv',index=False,encoding='utf-8-sig')
     pd.DataFrame([dict(source_a=a,source_b=b,template_group_id=group[a],**vals) for (a,b),vals in sorted(edges.items())],columns=['source_a','source_b','template_group_id','screen_similarity','previous_similarity']).to_csv(out/'template_similarity_edges.csv',index=False)
     def stats(x):
@@ -82,4 +83,4 @@ def run(path,out,flags=None):
     print(json.dumps(info,indent=2))
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--flags',type=Path);a=p.parse_args();run(a.data,a.out,a.flags)
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--data',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--flags',type=Path);p.add_argument('--prefix',default='Arabic_SMS_8_Patterns',help='Output file prefix');a=p.parse_args();run(a.data,a.out,a.flags,a.prefix)

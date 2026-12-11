@@ -1,0 +1,29 @@
+{
+  "dataset": "Merged_SMS_7_Patterns_provisional_pilot.csv",
+  "dataset_sha256": "82851bc8b3e4b462dfc66d5ac899a689499b5e00a97450f487178cacafee68d1",
+  "controls_sha256": "7d689481fae65cda1ee1a5717ff2fc6ee8c16c3bd14596a2a9b493071b8fde65",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "threshold": 0.5,
+  "rules_version": "a5-context-1.0",
+  "feature_policy": "frequency-descending-unicode-ascending-v1",
+  "bootstrap": {
+    "resamples": 2000,
+    "unit": "template_group_id",
+    "rng_seed": 0,
+    "aggregation": "difference averaged over seeds; 2.5/97.5 percentiles"
+  },
+  "environment": {
+    "os": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "sklearn": "1.8.0",
+    "pandas": "2.2.3",
+    "numpy": "2.3.5"
+  },
+  "notes": "Provisional inherited labels. Template grouping is a heuristic, not verified campaign independence. Validation rows are not used. Scores are uncalibrated."
+}
