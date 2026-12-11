@@ -1,65 +1,99 @@
 # Robust Arabic–English Smishing Detection
 
-A research prototype for robust SMS phishing detection across Arabic, English, Saudi dialect and code-mixed text. Release candidate v0.5.3 integrates deterministic feature selection for expanded and template-grouped evaluations. Publication requires team approval. No private corpus or fitted model is distributed. The synthetic controls are included for local testing; confirm team clearance before publication. See [handover](docs/handover.md) and [contributions](docs/individual_contributions.md).
+Detecting SMS phishing (smishing) in Arabic, English and mixed messages, even when the attacker hides **invisible characters** inside words to slip past keyword-based filters.
 
-## Scope and historical results (v0.5.2)
+KAUST CS299 capstone · Abdullah Hattan · Abdulaziz Alothman · Ahmed Almutairi
 
-Five modes: E1 raw, E2 standard, E2+ delete all U+200B, E2++ replace U+200B with space, E3 selectively delete between supported same-script letters. All trained classifiers use word TF-IDF (1–2 grams, max 10,000) and balanced LR (C=1, lbfgs, max_iter=1000, seed 42, threshold 0.50). Literal URL and URL-marker references are diagnostic rules only; no links are visited. The CLI is an operational local proof of concept, not a sender/domain authentication service. Homoglyph detection, security-token protection, improved word boundaries and Streamlit are future work.
+![The local app on a message with a hidden character inside every word](docs/a5_app_screenshot.png)
 
-| Pilot | Dataset / held-out rows | E1 accuracy | E3 accuracy | E3 F1 | Scope |
-|---|---:|---:|---:|---:|---|
-| Initial | 140 / 42 | 97.62% | 97.62% | 97.67% | 20 source records; URL/class shortcut risk |
-| Expanded | 5,040 / 1,512 | 93.32% | 93.19% | 89.77% | 630 source IDs, uncertain labels |
-| Provisional template-grouped | 3,984 / 1,200 | 96.00% | 96.08% | 86.22% | 498 sources, 484 candidate groups |
+## The problem
 
-These are different datasets/splits, not controlled cross-pilot comparisons. E3 ties generic deletion in the final pilot; word-boundary accuracy falls to 90.38%. All seven methods miss all seven phishing cases in the separate 14-case synthetic regression set. Labels are inherited; no independent label approval, verified external corpus or campaign independence is claimed.
+A zero-width space (ZWSP, U+200B) is invisible on screen, but it splits a word for a computer: `ت​حديث` looks like `تحديث` (update) to a person, yet a text model sees two unknown pieces. Attackers use this to break the words a smishing filter relies on.
 
-## Deterministic feature selection (v0.5.3)
+Removing every ZWSP is not safe either: between a number and a letter (`100​99`) or between Arabic and English it can separate two real tokens, and deleting it joins them (`10099`).
 
-Training term frequency is ranked descending, with ascending Unicode order for ties. Selected terms receive stable indices. The same policy and single-thread numerical execution are applied to E1, E2, E2+, E2++ and E3. Splits, classifier settings and threshold are unchanged. No vocabulary is learned from validation/test data.
+## Our approach
 
-| Pilot | E1 accuracy | E3 accuracy | E3 recall | E3 F1 | E3 FPR |
-|---|---:|---:|---:|---:|---:|
-| Expanded | 93.25% | 93.25% | 94.58% | 89.90% | 7.36% |
-| Template-grouped | 95.83% | 95.92% | 90.00% | 85.46% | 3.17% |
+One file, `src/normalization.py`, defines every method, so the app, the experiments and the tests use identical code.
 
-The independent diagnostic matched 104,412 classification predictions and 74,650 numerical scores within absolute tolerance 1e-8 across Windows and Linux. The integrated Linux rerun matched the diagnostic reference (31/31 checks, including numerical scores). An integrated Windows rerun is still required. The improvement addresses reproducibility, not guaranteed accuracy or external generalization. The baseline and initial CLI are intentionally unchanged. See [deterministic evaluation](docs/deterministic_features.md) and [changelog](CHANGELOG.md).
+| Method | What it does |
+|---|---|
+| **E1** (baseline) | Raw message, no normalization |
+| **E2** | Standard normalization: Unicode NFKC, lower case, unified Arabic letters (أ إ آ → ا), no diacritics or tatweel, tidy spaces |
+| **E2+** | E2, then delete every ZWSP |
+| **E2++** | E2, then turn every ZWSP into a space |
+| **E3** (proposed) | E2, then delete a ZWSP **only between two letters of the same script**; keep it at number and Arabic–English boundaries |
+| **E3-L** (exploratory) | Like E3, but join two pieces only when the joined word appears in the training text |
 
-## Install and reproduce
+Each method feeds the same classifier: TF-IDF of word 1–2 grams (10,000 features) with a class-balanced logistic regression, threshold 0.50.
 
-Reference environment Python 3.13.5; pinned direct dependencies in `requirements.txt`. Windows PowerShell, from project root:
+## Results
 
-```powershell
+Repeated over five seeds (42–46). Messages from the same template never appear in both training and test. Main dataset: 3,984 messages.
+
+| Attack condition | Smishing caught (recall) E1 → E3 | False alarms (FPR) E1 → E3 |
+|---|---|---|
+| Clean messages | 89.8% → 89.2% | 2.9% → 2.8% |
+| ZWSP inside one word | 89.4% → 89.2% | 3.3% → 2.8% |
+| **ZWSP inside every word** | **27.5% → 89.2%** | 2.7% → 2.8% |
+| ZWSP at number / Arabic–English boundaries | 89.8% → 89.2% | 2.9% → 2.8% |
+| ZWSP between two real words | 89.8% → 91.7% | **2.9% → 8.1%** |
+
+- **E3 restores detection** when every word is split: the baseline misses most smishing, and E3 brings it back to the clean level.
+- **Known limitation:** when a ZWSP sits between two real words, E3 joins them, and false alarms rise (larger merged dataset: recall falls to 48.0%). E3-L addresses this and is the main candidate for the next semester. Two tests are marked as expected failures so the limitation stays visible.
+
+Full tables, per-seed results and bootstrap intervals: `evidence/a5_pilot/` (main dataset) and `evidence/a5_pilot_merged/` (6,531 messages).
+
+## The app
+
+A local Streamlit app, offline, that never opens links.
+
+- **Check messages:** paste an SMS or upload a `.txt` (one per line) or `.csv` (`text` column). You get:
+  - the E3 smishing likelihood, compared with the baseline, and a note when E3 changes the verdict;
+  - **Message parts:** links, codes, amounts, phone numbers, email and IBAN highlighted, a check of whether the link's domain belongs to the bank named in the message (SNB, Al Rajhi, Riyad Bank), and intent signals;
+  - **Why this score:** the words that moved the model most;
+  - **What normalization did:** each step, with removed text in red and added text in green.
+- **Pilot results:** pick a scenario and compare the baseline with E3 in plain language.
+
+## Run it (Windows CMD)
+
+Python 3.13.
+
+```cmd
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\activate.bat
+python -m pip install -r requirements.txt
+
+python -m pytest -q
+python src/repeated_pilot.py --out results/a5_pilot
+python src/model_store.py train
+python demo/run_demo.py
+streamlit run app/streamlit_app.py
 ```
 
-Use the same interpreter for all subsequent commands (activate the venv or replace `python` with its full path). Linux: `python3 -m venv .venv`, then `.venv/bin/python`. Record `python -m pip freeze` for the actual run. No data needed for the three unit suites:
+Expected: `108 passed, 2 xfailed`; the pilot writes its tables to `results/a5_pilot`; `train` builds the app's models in `models/a5/`; the demo prints six cases; the app opens at http://localhost:8501. The data-dependent steps need the files in `data/private/`.
 
-```powershell
-python tests/test_context_normalization.py
-python tests/test_url_presence_comparator.py
-python tests/test_deterministic_features.py
-```
+On Linux or macOS, use `python3 -m venv .venv` and `source .venv/bin/activate`. The full command list with expected outputs is in [`docs/a5_poc.md`](docs/a5_poc.md).
 
-Expected: 13 normalization tests (11 ordinary passes, 2 expected failures), 7 URL tests and 6 deterministic feature tests pass. Obtain authorized, byte-identical datasets listed in [manifest](docs/dataset_manifest.csv); place them under `data/private/`. Run from root:
+## Data
 
-```powershell
-python src/baseline.py
-python tests/run_controls.py
-python tests/test_robustness.py data/private/apg_seven_patterns_140rows_features.csv
-python tests/test_standard_normalization.py data/private/apg_seven_patterns_140rows_features.csv
-python src/context_evaluation.py
-python fix_cli_encoding.py
-python verify_windows_url_comparator.py
-python src/expanded_evaluation.py --out results/expanded_deterministic
-python src/template_grouped_evaluation.py --out results/template_grouped_deterministic
-python verify_template_evidence.py --out results/template_grouped_deterministic
-python verify_deterministic_release.py
-```
+The datasets are in `data/private/`, and each file's SHA-256 is listed in [`docs/dataset_manifest.csv`](docs/dataset_manifest.csv). They are derived from APG Arabic Phishing Guard and team-supplied corpora, and permission to redistribute them has **not** been confirmed (see [`docs/dataset_licenses.md`](docs/dataset_licenses.md)). Keep this repository private and do not share the files outside the course.
 
-The URL verification script works on Linux for reference comparison but creates a Windows verification archive only on Windows. CLI helper uses actual UTF-8 inputs; output is evidence, not independent accuracy. Do not load untrusted Joblib files. For cleaning and reviewed-label application, see [dataset cleaning](docs/dataset_cleaning.md) and [handover](docs/handover.md); use restricted flags to reproduce exact cleaning. Do not run label application until actual approvals exist.
+Ambiguous categories (retail promotions, payments, subscriptions and others) are held back from training until two reviewers label them. Spam labels are not treated as phishing.
 
-## Evidence and handover
+## Security choices
 
-`evidence/` contains aggregate reference results and integration status. Raw predictions, split manifests, original Windows logs, source-level review files and technical report are in the separate restricted evidence archive; distribute only after confirming recipient authorization. See its README. Confirm the actual Git commit, team contribution evidence and permissions before submission. Original expanded and template-grouped Windows runs were completed with E1 discrepancies; the independent deterministic diagnostic passed. This integrated release candidate has been tested on Linux only and has not yet been pushed. See [release instructions](docs/release_v0.5.3.md).
+- Models are loaded only after their SHA-256, rules version, threshold and library versions match the manifest, because Joblib files can run code.
+- Input is checked for length, control characters, hidden characters, text-direction tricks and mixed-script words.
+- Links are always shown defanged (`hxxps://…[.]com`) and are never opened.
+
+## Repository map
+
+| Path | Contents | Owner |
+|---|---|---|
+| `src/normalization.py`, `src/repeated_pilot.py`, `src/lexicon_repair.py`, `src/template_grouped_evaluation.py` | Normalization methods and the repeated pilot | Abdullah |
+| `src/components.py`, `src/evidence.py`, `knowledge_base/`, `clean_dataset.py`, `demo/` | Message decomposition, offline evidence, data cleaning | Ahmed |
+| `app/`, `src/model_store.py`, `src/sms_checks.py`, `src/explain.py` | App, model store, input safety, score explanations | Abdulaziz |
+| `tests/` | `test_normalization_pilot.py`, `test_components_evidence.py`, `test_app_model_store.py` and the earlier unit suites | each owner |
+| `evidence/` | Results behind every number in the report | |
+| `docs/` | Setup guide, demo script, dataset documentation, Semester 2 plan, individual contributions | |
