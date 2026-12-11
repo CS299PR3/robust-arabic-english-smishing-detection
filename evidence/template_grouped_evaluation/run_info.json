@@ -1,0 +1,48 @@
+{
+  "dataset_sha256": "fef4081d0803271362ebaa7bce5b2f907408f0ae68731039bc6b01b7f290d75c",
+  "controls_sha256": "7d689481fae65cda1ee1a5717ff2fc6ee8c16c3bd14596a2a9b493071b8fde65",
+  "seed": 42,
+  "threshold": 0.5,
+  "rules_version": "a5-context-1.0",
+  "split_unit": "template_group_id",
+  "split_policy": "50/20/30 by candidate template group, stratified by inherited group label; group ordering sorted; actual row proportions may differ",
+  "splits": {
+    "train": {
+      "rows": 2008,
+      "sources": 251,
+      "template_groups": 242,
+      "label_0": 1712,
+      "label_1": 296
+    },
+    "validation": {
+      "rows": 776,
+      "sources": 97,
+      "template_groups": 96,
+      "label_0": 688,
+      "label_1": 88
+    },
+    "test": {
+      "rows": 1200,
+      "sources": 150,
+      "template_groups": 146,
+      "label_0": 1040,
+      "label_1": 160
+    }
+  },
+  "training_clean_rows": 1757,
+  "test_clean_rows": 1050,
+  "test_stored_rows": 150,
+  "source_overlap": 0,
+  "template_overlap": 0,
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "url_marker_regex": "\\[url\\]|(?:https?|hxxps?)\\s*:\\s*//|www(?:\\.|\\[\\.\\])",
+  "notes": "Provisional inherited labels, no independent verification. Prior grouping is a text-similarity heuristic, not certified campaign independence. No tuning on validation/test. Stored obfuscation excluded from fitting. Synthetic controls remain separate. No URL visited. Scores uncalibrated. Exact recovery applies only to controlled perturbations relative to mode-normalized clean text."
+}

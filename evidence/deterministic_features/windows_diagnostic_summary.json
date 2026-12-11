@@ -1,0 +1,88 @@
+{
+  "experiment": "Independent diagnostic before integration",
+  "checks": {
+    "expanded.stable_vocabulary": true,
+    "expanded.partitions": true,
+    "expanded.comparison.csv": true,
+    "expanded.per_pattern.csv": true,
+    "expanded.predictions.csv": true,
+    "expanded.source_split.csv": true,
+    "expanded.url_diagnostics.csv": true,
+    "template.stable_vocabulary": true,
+    "template.partitions": true,
+    "template.changed_only_comparison.csv": true,
+    "template.comparison.csv": true,
+    "template.majority_baseline.csv": true,
+    "template.multilingual_controls_predictions.csv": true,
+    "template.multilingual_controls_summary.csv": true,
+    "template.per_pattern.csv": true,
+    "template.predictions.csv": true,
+    "template.source_split.csv": true,
+    "template.template_split.csv": true,
+    "template.url_diagnostics.csv": true,
+    "expanded__predictions.scores_within_tolerance": true,
+    "template__predictions.scores_within_tolerance": true,
+    "template__multilingual_controls_predictions.scores_within_tolerance": true
+  },
+  "reference_match": true,
+  "legacy_diagnosis": {
+    "expanded": {
+      "legacy_vocabulary_matches_linux": false,
+      "legacy_predictions_match_linux": false
+    },
+    "template": {
+      "legacy_vocabulary_matches_linux": false,
+      "legacy_predictions_match_linux": false
+    }
+  },
+  "numerical_diagnostics": {
+    "expanded__predictions": {
+      "rows": 41580,
+      "max_absolute_difference": 1.3322676295501878e-15,
+      "mean_absolute_difference": 1.8503516820407618e-16,
+      "outside_absolute_tolerance": 0,
+      "within_tolerance": true
+    },
+    "expanded__legacy_e1_predictions": {
+      "rows": 8316,
+      "max_absolute_difference": 0.14911261551461685,
+      "mean_absolute_difference": 0.004117968581581841,
+      "outside_absolute_tolerance": 8316,
+      "within_tolerance": false
+    },
+    "template__predictions": {
+      "rows": 33000,
+      "max_absolute_difference": 1.7763568394002505e-15,
+      "mean_absolute_difference": 2.8283267983545448e-16,
+      "outside_absolute_tolerance": 0,
+      "within_tolerance": true
+    },
+    "template__legacy_e1_predictions": {
+      "rows": 6600,
+      "max_absolute_difference": 0.06122162872680925,
+      "mean_absolute_difference": 0.0014286603919590496,
+      "outside_absolute_tolerance": 6600,
+      "within_tolerance": false
+    },
+    "template__multilingual_controls_predictions": {
+      "rows": 70,
+      "max_absolute_difference": 6.106226635438361e-16,
+      "mean_absolute_difference": 3.0213926598727476e-16,
+      "outside_absolute_tolerance": 0,
+      "within_tolerance": true
+    }
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.1",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "original_discrepancies": {
+    "expanded": 39,
+    "template": 19
+  },
+  "notes": "Archived Windows verification; not execution of the integrated release candidate."
+}

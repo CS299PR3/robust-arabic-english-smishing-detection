@@ -1,0 +1,78 @@
+{
+  "checks": {
+    "expanded.dataset": true,
+    "expanded.policy": true,
+    "expanded.vocabulary": true,
+    "expanded.partitions": true,
+    "expanded.comparison.csv": true,
+    "expanded.per_pattern.csv": true,
+    "expanded.predictions.csv": true,
+    "expanded.source_split.csv": true,
+    "expanded.url_diagnostics.csv": true,
+    "expanded__predictions.valid_scores": true,
+    "template.dataset": true,
+    "template.policy": true,
+    "template.vocabulary": true,
+    "template.partitions": true,
+    "template.controls_hash": true,
+    "template.changed_only_comparison.csv": true,
+    "template.comparison.csv": true,
+    "template.majority_baseline.csv": true,
+    "template.multilingual_controls_predictions.csv": true,
+    "template.multilingual_controls_summary.csv": true,
+    "template.per_pattern.csv": true,
+    "template.predictions.csv": true,
+    "template.source_split.csv": true,
+    "template.template_split.csv": true,
+    "template.url_diagnostics.csv": true,
+    "template__predictions.valid_scores": true,
+    "template__multilingual_controls_predictions.valid_scores": true,
+    "score_reference_sha256": true,
+    "expanded__predictions.numerical": true,
+    "template__predictions.numerical": true,
+    "template__multilingual_controls_predictions.numerical": true
+  },
+  "passed": 31,
+  "total": 31,
+  "all_match": true,
+  "numerical_reference_used": true,
+  "numerical": {
+    "expanded__predictions": {
+      "rows": 41580,
+      "max_absolute_difference": 0.0,
+      "within_tolerance": true
+    },
+    "template__predictions": {
+      "rows": 33000,
+      "max_absolute_difference": 0.0,
+      "within_tolerance": true
+    },
+    "template__multilingual_controls_predictions": {
+      "rows": 70,
+      "max_absolute_difference": 0.0,
+      "within_tolerance": true
+    }
+  },
+  "environment": "Linux; Python 3.13.5; pinned numerical dependencies",
+  "legacy_reference_csvs_matching": 15,
+  "legacy_reference_csvs_compared": 15,
+  "legacy_max_score_delta": 0.0,
+  "normalization_tests": {
+    "passed": 11,
+    "expected_failures": 2
+  },
+  "url_tests": {
+    "passed": 7
+  },
+  "deterministic_tests": {
+    "passed": 6
+  },
+  "initial_pilot_summary_match": true,
+  "baseline_controls_accuracy": 0.7142857142857143,
+  "cli_checks": {
+    "passed": 6,
+    "total": 6
+  },
+  "legacy_robustness_and_standard_scripts": "executed successfully",
+  "scope": "Integrated Linux execution; independent Windows diagnostic archived separately; integrated Windows pending."
+}

@@ -1,0 +1,15 @@
+﻿test_id,pattern,text,label
+TC05,AR_ONLY,تم تأكيد موعد الصيانة يوم الخميس. لا يلزم اتخاذ أي إجراء.,0
+TC06,AR_ONLY,رسالة تجريبية: طلب غير مصرح به لإرسال رمز التحقق إلى جهة مجهولة.,1
+TC07,EN_ONLY,Your library book is due on Friday. You may renew it at the library desk.,0
+TC08,EN_ONLY,Test scenario: a fake support agent requests your account password.,1
+TC09,AR_EN,تم تسجيل حضورك في الورشة. Your registration is confirmed.,0
+TC10,AR_EN,سيناريو تجريبي: جهة مجهولة تطلب بيانات الدخول. Unauthorized password request.,1
+TC11,AR_WITH_EN_TERM,رمز OTP الخاص بك صالح لمدة خمس دقائق، لا تشاركه مع أحد.,0
+TC12,AR_WITH_EN_TERM,اختبار تصيد: طلب مشاركة OTP مع شخص مجهول يدعي أنه موظف دعم.,1
+TC13,SAUDI_DIALECT,طلبك جاهز للاستلام، مر علينا وقت ما يناسبك.,0
+TC14,SAUDI_DIALECT,مثال اختبار: واحد يدعي إنه من الدعم ويطلب منك الرقم السري.,1
+TC15,SAUDI_AR_EN,حجزك تأكد، نشوفك بكرة. No action required.,0
+TC16,SAUDI_AR_EN,اختبار احتيال: واحد مجهول يطلب معلومات حسابك. Unauthorized credential request.,1
+TC17,SAUDI_AR_WITH_EN_TERM,وصلك كود OTP لتسجيل الدخول، لا تعطيه أحد.,0
+TC18,SAUDI_AR_WITH_EN_TERM,مثال اختبار: شخص مجهول يطلب منك كود OTP بحجة تحديث الحساب.,1

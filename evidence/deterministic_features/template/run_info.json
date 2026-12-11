@@ -1,0 +1,126 @@
+{
+  "dataset_sha256": "fef4081d0803271362ebaa7bce5b2f907408f0ae68731039bc6b01b7f290d75c",
+  "controls_sha256": "7d689481fae65cda1ee1a5717ff2fc6ee8c16c3bd14596a2a9b493071b8fde65",
+  "seed": 42,
+  "threshold": 0.5,
+  "rules_version": "a5-context-1.0",
+  "split_unit": "template_group_id",
+  "split_policy": "50/20/30 by candidate template group, stratified by inherited group label; group ordering sorted; actual row proportions may differ",
+  "splits": {
+    "train": {
+      "rows": 2008,
+      "sources": 251,
+      "template_groups": 242,
+      "label_0": 1712,
+      "label_1": 296
+    },
+    "validation": {
+      "rows": 776,
+      "sources": 97,
+      "template_groups": 96,
+      "label_0": 688,
+      "label_1": 88
+    },
+    "test": {
+      "rows": 1200,
+      "sources": 150,
+      "template_groups": 146,
+      "label_0": 1040,
+      "label_1": 160
+    }
+  },
+  "training_clean_rows": 1757,
+  "test_clean_rows": 1050,
+  "test_stored_rows": 150,
+  "source_overlap": 0,
+  "template_overlap": 0,
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "joblib": "1.5.3"
+  },
+  "url_marker_regex": "\\[url\\]|(?:https?|hxxps?)\\s*:\\s*//|www(?:\\.|\\[\\.\\])",
+  "notes": "Provisional inherited labels, no independent verification. Prior grouping is a text-similarity heuristic, not certified campaign independence. No tuning on validation/test. Stored obfuscation excluded from fitting. Synthetic controls remain separate. No URL visited. Scores uncalibrated. Exact recovery applies only to controlled perturbations relative to mode-normalized clean text.",
+  "feature_selection_policy": "frequency-descending-unicode-ascending-v1",
+  "vocabulary_stats": {
+    "E1": {
+      "candidate_features": 11101,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 5495,
+      "tied_at_cutoff": 5606,
+      "selected_at_cutoff": 4505,
+      "ordered_vocabulary_sha256": "0e11686c199c1a010e29ed0322fb7204750ff4e658a45910113fa95995e07a36"
+    },
+    "E2": {
+      "candidate_features": 10893,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 5480,
+      "tied_at_cutoff": 5413,
+      "selected_at_cutoff": 4520,
+      "ordered_vocabulary_sha256": "87ac038f43bd3a8e7f30c3ac00dc9f390f407ae99480074b00b123fe14582ef0"
+    },
+    "E2+": {
+      "candidate_features": 10893,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 5480,
+      "tied_at_cutoff": 5413,
+      "selected_at_cutoff": 4520,
+      "ordered_vocabulary_sha256": "87ac038f43bd3a8e7f30c3ac00dc9f390f407ae99480074b00b123fe14582ef0"
+    },
+    "E2++": {
+      "candidate_features": 10893,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 5480,
+      "tied_at_cutoff": 5413,
+      "selected_at_cutoff": 4520,
+      "ordered_vocabulary_sha256": "87ac038f43bd3a8e7f30c3ac00dc9f390f407ae99480074b00b123fe14582ef0"
+    },
+    "E3": {
+      "candidate_features": 10893,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 5480,
+      "tied_at_cutoff": 5413,
+      "selected_at_cutoff": 4520,
+      "ordered_vocabulary_sha256": "87ac038f43bd3a8e7f30c3ac00dc9f390f407ae99480074b00b123fe14582ef0"
+    }
+  },
+  "numeric_libraries": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+      "version": null
+    }
+  ]
+}

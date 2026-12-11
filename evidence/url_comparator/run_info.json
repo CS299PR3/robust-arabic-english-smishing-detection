@@ -1,0 +1,22 @@
+{
+  "rule": "https?://\\S+|www\\.\\S+",
+  "regex_flags": "IGNORECASE",
+  "seed": 42,
+  "threshold": null,
+  "trained": false,
+  "source_overlap": 0,
+  "dataset_sha256": "316ba18f17e22009eb88520cc22f173260b5711ea0ec90d2f8d780a0c5850a70",
+  "split_rows": {
+    "train": 70,
+    "validation": 28,
+    "test": 42
+  },
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.8.0"
+  },
+  "limitation": "Literal URL markers only; no bare domains, link verification, or reliable obfuscated URL detection. Not a deployable fraud detector.",
+  "controls_sha256": "7d689481fae65cda1ee1a5717ff2fc6ee8c16c3bd14596a2a9b493071b8fde65"
+}

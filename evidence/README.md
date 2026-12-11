@@ -1,0 +1,3 @@
+# Aggregate evidence (repository candidate)
+
+Only aggregate reference metrics and run metadata are included here. Source IDs, predictions, raw logs, data review files and report are in the separate restricted handover. `integration_validation.json` records the actual integrated Linux validation. Initial Windows agreement is aggregate only; URL comparator Windows prediction-level match and CLI expected behavior are recorded in restricted evidence. Historical expanded and template Windows raw evidence remains restricted. `deterministic_features/` contains new aggregate results, reference signatures and the diagnostic/integration verification summaries. Historical aggregate files are retained unchanged. Do not publish source-level files or data without authorization.

@@ -1,0 +1,31 @@
+{
+  "dataset_sha256": "23584b5bc26fe5ba34e468934433f698280fc9d33bc20e688f050b88c61ad435",
+  "seed": 42,
+  "threshold": 0.5,
+  "splits": {
+    "train": {
+      "rows": 2520,
+      "sources": 315
+    },
+    "validation": {
+      "rows": 1008,
+      "sources": 126
+    },
+    "test": {
+      "rows": 1512,
+      "sources": 189
+    }
+  },
+  "training_clean_rows": 2205,
+  "test_clean_rows": 1323,
+  "test_stored_rows": 189,
+  "source_overlap": 0,
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "url_marker_regex": "\\[url\\]|(?:https?|hxxps?)\\s*:\\s*//|www(?:\\.|\\[\\.\\])",
+  "notes": "Retrospective expanded dataset. Provenance and labels not independently verified. Stored obfuscation excluded from fitting; controlled perturbations applied to seven non-OBFUSCATION patterns only. No links visited. URL metadata used for diagnosis only."
+}

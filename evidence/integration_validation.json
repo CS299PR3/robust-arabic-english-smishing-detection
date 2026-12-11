@@ -1,0 +1,28 @@
+{
+  "environment": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "executed": [
+    "normalization unit tests (11 ordinary passes, 2 expected failures)",
+    "URL unit tests (7 passes)",
+    "baseline",
+    "baseline multilingual controls",
+    "legacy robustness",
+    "legacy standard normalization",
+    "initial pilot",
+    "UTF-8 CLI (6 verified behaviors)",
+    "URL comparator reference check",
+    "expanded pilot",
+    "dataset cleaning",
+    "template-grouped pilot rerun",
+    "template metrics checker",
+    "archived raw metrics checker"
+  ],
+  "template_first_attempt": "Timed out; second run with BLAS/OpenMP thread limits 1 completed. Classifier settings unchanged.",
+  "cleaned_dataset_sha256": "fef4081d0803271362ebaa7bce5b2f907408f0ae68731039bc6b01b7f290d75c",
+  "cleaned_dataset_hash_matches": true,
+  "reference_comparison_count": 24,
+  "matching_files": 24,
+  "all_match": true,
+  "windows_scope": "Archived initial aggregate, URL and CLI verified; expanded and template Windows reruns pending.",
+  "review_application": "apply_review.py included, not executed against unapproved reviews."
+}

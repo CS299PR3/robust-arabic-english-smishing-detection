@@ -1,0 +1,64 @@
+# Local environment and credentials
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+*.pem
+*.key
+# Archives and fitted models
+*.zip
+*.joblib
+*.pkl
+*.pt
+*.safetensors
+# Restricted data and generated outputs
+/data/private/*
+!/data/private/.gitkeep
+!/data/private/README.md
+/results/*
+!/results/.gitkeep
+!/results/README.md
+/models/*
+!/models/.gitkeep
+!/models/README.md
+apg_arabic_seven_patterns_clean*.csv
+apg_seven_patterns_140rows_features*.csv
+*predictions*.csv
+misclassified.csv
+source_split.csv
+*.log
+!/evidence/context_normalization/unit_tests.log
+
+# Final restricted inputs and locally generated evidence
+/private_support/
+/restricted/
+/private_outputs/
+/reviewed_outputs/
+/evidence/windows_demo_utf8/
+/evidence/windows_url_comparator/
+/evidence/windows_demo/
+/evidence/windows/
+/evidence/windows_expanded/
+/evidence/windows_template/
+Arabic_SMS_8_Patterns*.csv
+source_label_review.csv
+previous_similarity_flags.csv
+template_similarity_edges.csv
+template_split.csv
+retained_template_edges.csv
+*review_all.csv
+*quarantine.csv
+
+# Keep academic reports and restricted deliverables local
+*.docx
+*.pdf
+*.pptx
+
+# Private score references and local reproducibility environments
+.venv-*/
+*.npz
+/e1_stable_linux_reference.json
+/resolve_e1.py

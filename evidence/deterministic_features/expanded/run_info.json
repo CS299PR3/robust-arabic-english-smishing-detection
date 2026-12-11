@@ -1,0 +1,109 @@
+{
+  "dataset_sha256": "23584b5bc26fe5ba34e468934433f698280fc9d33bc20e688f050b88c61ad435",
+  "seed": 42,
+  "threshold": 0.5,
+  "splits": {
+    "train": {
+      "rows": 2520,
+      "sources": 315
+    },
+    "validation": {
+      "rows": 1008,
+      "sources": 126
+    },
+    "test": {
+      "rows": 1512,
+      "sources": 189
+    }
+  },
+  "training_clean_rows": 2205,
+  "test_clean_rows": 1323,
+  "test_stored_rows": 189,
+  "source_overlap": 0,
+  "environment": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.13.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  },
+  "url_marker_regex": "\\[url\\]|(?:https?|hxxps?)\\s*:\\s*//|www(?:\\.|\\[\\.\\])",
+  "notes": "Retrospective expanded dataset. Provenance and labels not independently verified. Stored obfuscation excluded from fitting; controlled perturbations applied to seven non-OBFUSCATION patterns only. No links visited. URL metadata used for diagnosis only.",
+  "feature_selection_policy": "frequency-descending-unicode-ascending-v1",
+  "vocabulary_stats": {
+    "E1": {
+      "candidate_features": 14462,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 7197,
+      "tied_at_cutoff": 7265,
+      "selected_at_cutoff": 2803,
+      "ordered_vocabulary_sha256": "c916827afde050f5fb1cb591ff467279e5674a3782c990209386feba6005b71c"
+    },
+    "E2": {
+      "candidate_features": 14256,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 7211,
+      "tied_at_cutoff": 7045,
+      "selected_at_cutoff": 2789,
+      "ordered_vocabulary_sha256": "1fc171730cedf106eda14d55a73d932443033a71fdb4c92bffd6487406509a05"
+    },
+    "E2+": {
+      "candidate_features": 14256,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 7211,
+      "tied_at_cutoff": 7045,
+      "selected_at_cutoff": 2789,
+      "ordered_vocabulary_sha256": "1fc171730cedf106eda14d55a73d932443033a71fdb4c92bffd6487406509a05"
+    },
+    "E2++": {
+      "candidate_features": 14256,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 7211,
+      "tied_at_cutoff": 7045,
+      "selected_at_cutoff": 2789,
+      "ordered_vocabulary_sha256": "1fc171730cedf106eda14d55a73d932443033a71fdb4c92bffd6487406509a05"
+    },
+    "E3": {
+      "candidate_features": 14256,
+      "selected_features": 10000,
+      "cutoff_frequency": 1,
+      "above_cutoff": 7211,
+      "tied_at_cutoff": 7045,
+      "selected_at_cutoff": 2789,
+      "ordered_vocabulary_sha256": "1fc171730cedf106eda14d55a73d932443033a71fdb4c92bffd6487406509a05"
+    }
+  },
+  "numeric_libraries": [
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/numpy.libs/libscipy_openblas64_-fdde5778.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "blas",
+      "internal_api": "openblas",
+      "num_threads": 1,
+      "prefix": "libscipy_openblas",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+      "version": "0.3.30",
+      "threading_layer": "pthreads",
+      "architecture": "SkylakeX"
+    },
+    {
+      "user_api": "openmp",
+      "internal_api": "openmp",
+      "num_threads": 1,
+      "prefix": "libgomp",
+      "filepath": "/opt/pyvenv/lib/python3.13/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+      "version": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+test_arabic_within_word (__main__.ContextTests.test_arabic_within_word) ... ok
+test_comparator_modes (__main__.ContextTests.test_comparator_modes) ... ok
+test_consecutive_invisibles (__main__.ContextTests.test_consecutive_invisibles) ... ok
+test_english_within_word (__main__.ContextTests.test_english_within_word) ... ok
+test_homoglyph_not_mapped (__main__.ContextTests.test_homoglyph_not_mapped) ... ok
+test_known_arabic_word_boundary (__main__.ContextTests.test_known_arabic_word_boundary) ... expected failure
+test_known_same_script_word_boundary (__main__.ContextTests.test_known_same_script_word_boundary) ... expected failure
+test_mixed_boundary (__main__.ContextTests.test_mixed_boundary) ... ok
+test_normal_space (__main__.ContextTests.test_normal_space) ... ok
+test_number_boundary (__main__.ContextTests.test_number_boundary) ... ok
+test_numeric_boundary (__main__.ContextTests.test_numeric_boundary) ... ok
+test_other_controls_not_removed (__main__.ContextTests.test_other_controls_not_removed) ... ok
+test_standard_rules (__main__.ContextTests.test_standard_rules) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.004s
+
+OK (expected failures=2)

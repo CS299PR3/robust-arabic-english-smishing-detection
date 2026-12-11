@@ -1,0 +1,65 @@
+{
+  "original_sha256": "23584b5bc26fe5ba34e468934433f698280fc9d33bc20e688f050b88c61ad435",
+  "label_changes": 0,
+  "verified_labels": 0,
+  "screen_threshold": 0.8,
+  "screen_scope": "All ORIGINAL records, character 3-5 grams; screening-only normalization; connected components; optional prior flags merged",
+  "similarity_edges": 21,
+  "multi_source_groups": 14,
+  "sources_in_multi_source_groups": 31,
+  "mixed_label_groups": 0,
+  "ambiguous_categories": [
+    "donation",
+    "payment",
+    "promotion",
+    "social_contact",
+    "subscription",
+    "survey"
+  ],
+  "all": {
+    "rows": 5040,
+    "sources": 630,
+    "label_0": 3440,
+    "label_1": 1600,
+    "template_groups": 613,
+    "url_metadata_counts": {
+      "(0, 'no')": 3056,
+      "(0, 'yes')": 384,
+      "(1, 'no')": 568,
+      "(1, 'yes')": 1032
+    }
+  },
+  "provisional_pilot": {
+    "rows": 3984,
+    "sources": 498,
+    "label_0": 3440,
+    "label_1": 544,
+    "template_groups": 484,
+    "url_metadata_counts": {
+      "(0, 'no')": 3056,
+      "(0, 'yes')": 384,
+      "(1, 'no')": 216,
+      "(1, 'yes')": 328
+    }
+  },
+  "quarantine": {
+    "rows": 1056,
+    "sources": 132,
+    "label_0": 0,
+    "label_1": 1056,
+    "template_groups": 129,
+    "url_metadata_counts": {
+      "(1, 'no')": 352,
+      "(1, 'yes')": 704
+    }
+  },
+  "quarantine_categories": {
+    "promotion": 960,
+    "subscription": 64,
+    "payment": 8,
+    "social_contact": 8,
+    "donation": 8,
+    "survey": 8
+  },
+  "notes": "No text changed; all inherited binary labels preserved. No independently verified labels. Provisional pilot only; new grouping must be used in next split; grouping does not certify campaign independence."
+}

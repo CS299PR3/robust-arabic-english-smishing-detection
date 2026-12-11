@@ -1,0 +1,5 @@
+dataset,source,path,rows,source_records,legitimate,phishing,sha256,permission_status,distribution
+APG-derived development dataset,https://github.com/hashme-husban/APG-Arabic-Phishing-Guard,data/private/apg_seven_patterns_140rows_features.csv,140,20,63,77,316ba18f17e22009eb88520cc22f173260b5711ea0ec90d2f8d780a0c5850a70,Redistribution permission pending,Excluded; authorized access only
+Handcrafted multilingual controls,Project-authored synthetic scenarios,tests/multilingual_controls.csv,14,14,7,7,7d689481fae65cda1ee1a5717ff2fc6ee8c16c3bd14596a2a9b493071b8fde65,Team to confirm clearance,Included for controlled testing
+Expanded retrospective dataset,User-supplied corpus; provenance unverified,data/private/Arabic_SMS_8_Patterns.csv,5040,630,3440,1600,23584b5bc26fe5ba34e468934433f698280fc9d33bc20e688f050b88c61ad435,Unverified; permission pending,Excluded; authorized access only
+Provisional cleaned dataset,Derived from expanded corpus by quarantine; no relabeling,data/private/Arabic_SMS_8_Patterns_provisional_pilot.csv,3984,498,3440,544,fef4081d0803271362ebaa7bce5b2f907408f0ae68731039bc6b01b7f290d75c,Unverified; permission pending,Excluded; authorized access only

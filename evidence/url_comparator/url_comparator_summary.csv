@@ -1,0 +1,6 @@
+method,condition,changed,n,accuracy,precision,recall,f1,fpr,fnr,tn,fp,fn,tp
+URL-only,Clean,0,42,1.0,1.0,1.0,1.0,0.0,0.0,21,0,0,21
+URL-only,Within word,42,42,1.0,1.0,1.0,1.0,0.0,0.0,21,0,0,21
+URL-only,Number boundary,28,42,1.0,1.0,1.0,1.0,0.0,0.0,21,0,0,21
+URL-only,Arabic-English boundary,18,42,1.0,1.0,1.0,1.0,0.0,0.0,21,0,0,21
+URL-only,Word boundary,42,42,1.0,1.0,1.0,1.0,0.0,0.0,21,0,0,21
