@@ -8,9 +8,10 @@ Proposed owners; team confirmation pending. Supervisor feedback prioritizes inde
 | P0 must-have | Template/campaign leakage and larger independent evaluation | Abdullah + Abdulaziz | Freeze external test, deduplicate across partitions; dialect/code-switch/obfuscation strata; per-group F1/FPR, confidence intervals clustered by source |
 | P0 must-have | Regression and word boundary integrity | Abdulaziz + Ahmed | Retain all 14 controls, 13 normalization tests, 7 URL tests; track 7 missed phishing cases and two known joining failures; exact recovery |
 | P0 must-have | Stronger Arabic detector comparison where feasible | Abdulaziz | Verify code/license and compare on identical inputs and threat model; if unavailable document feasibility blocker |
+| P0 must-have | Word-boundary repair: combine E3 with a lexicon or subword check (on the merged data E3-L kept 95.3% accuracy at word boundaries and 95.4% recall when every word was split; on the earlier data its in-word token recovery was 16%) | Abdulaziz | Both word-boundary and every-word conditions within 0.5 pp of clean accuracy |
 | P1 | Unicode homoglyph detection | Abdulaziz | UTS #39-informed mapping tests, legitimate mixed scripts, raw text retained |
 | P1 | Security token protection | Ahmed + Abdulaziz | URL/OTP/phone span integrity and negative controls |
 | P1 | Dialect preservation | Abdullah + Abdulaziz | Verify meaning/negation and language-pattern metrics |
-| P2 optional | Local Streamlit UI | Ahmed | Working interface with scores, labels, safety notice, invalid input checks |
+| Done in A5 | Local Streamlit UI | Abdulaziz | `app/streamlit_app.py`; end-to-end tests in `tests/test_app_model_store.py` |
 
 Open risks: uncertain licenses and labels; template similarity is imperfect; URL shortcut; class imbalance; E3 word merging; zero recall on external synthetic controls; scores uncalibrated. Proposed independent evaluation goals recall >=90%, FPR <=5% subject to supervisor agreement; report uncertainty, run fixed seeds 42–46 on development splits; do not tune final test. See `handover.md` for restart checklist and frozen commit procedure.
